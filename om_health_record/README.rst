@@ -2,19 +2,19 @@
 Health Record
 =============
 
-The notes and the allergies of a patient. They are signed, and corrected without losing the old
-version.
+The notes, allergies, conditions and vital signs of a patient. They are signed, and corrected
+without losing the old version.
 
 **Stage: alpha.** The fields can still change, and no upgrade is promised yet. Try it with the
 demo data, not with real patients.
 
-Conditions and measurements come next: see PLAN.md, in this folder.
-
 Set it up
 =========
 
-*Health > Configuration > Note Templates*: the headings a note starts with, for example for a first
-visit. A health manager writes them.
+* *Health > Configuration > Note Templates*: the headings a note starts with, for example for a first
+  visit. A health manager writes them.
+* *Health > Configuration > Settings*: the units of the vital signs, °C, kg and cm or °F, lb and in.
+  They can be changed on each line.
 
 Use it
 ======
@@ -25,8 +25,12 @@ Use it
   top of every visit and of the patient file. One that nobody signed yet is shown too, marked *not
   signed*.
 * *No allergy recorded* means that nothing was written, not that the patient has no allergy.
-* Practitioners write notes and allergies. Nurses write allergies and read the notes. Both only for
-  the patients in their care. The other roles see none of it.
+* **Vital signs:** *Take Vital Signs* on the visit. One line for all of them, signed once. Leave 0
+  for what you did not measure: it is shown empty.
+* **Conditions:** *Add a Condition* on the visit or on the patient. When it is over, correct it to
+  *Resolved*.
+* Practitioners write all of it. Nurses write allergies and vital signs, and read the rest. Both
+  only for the patients in their care. The other roles see none of it.
 
 How an entry works
 ==================
@@ -42,7 +46,9 @@ Good to know
 
 * When two patient files are merged, the signed entries move to the file that is kept.
 * A correction stays in the file of the same patient.
-* A patient file shared by several companies shows the allergies written in all of them.
+* A patient file shared by several companies shows the allergies and conditions written in
+  all of them.
+* A value is never converted to another unit, judged or marked as too high or too low.
 * This app gives no medical advice. Whoever installs it answers for the laws of their country.
 
 For developers
