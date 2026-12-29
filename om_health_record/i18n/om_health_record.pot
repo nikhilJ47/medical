@@ -1,0 +1,251 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* om_health_record
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 05:59+0000\n"
+"PO-Revision-Date: 2026-12-29 05:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: om_health_record
+#: model:ir.module.module,description:base.module_om_health_record
+msgid ""
+"=============\n"
+"Health Record\n"
+"=============\n"
+"\n"
+"The base of the clinical entries: what a practitioner writes about a patient, signs, and corrects\n"
+"without losing the old version.\n"
+"\n"
+"**Stage: alpha.** The fields can still change, and no upgrade is promised yet. Try it with the\n"
+"demo data, not with real patients.\n"
+"\n"
+"This version has no screen. It gives other apps a signed entry to build on. Conditions, allergies,\n"
+"measurements and notes come next: see PLAN.md, in this folder.\n"
+"\n"
+"What it does\n"
+"============\n"
+"\n"
+"* **Draft:** an entry can be changed and deleted until it is signed.\n"
+"* **Signed:** nobody changes or deletes it, also not the code of another app. Its lines neither.\n"
+"* **Corrected:** a correction is a new draft with the same content and a reason. The signed entry\n"
+"  counts until the correction is signed. Then it is *replaced*, and stays readable.\n"
+"* Who opens an entry is written in the access log of the health app.\n"
+"\n"
+"Good to know\n"
+"============\n"
+"\n"
+"* When two patient files are merged, the signed entries move to the file that is kept.\n"
+"* A correction stays in the file of the same patient.\n"
+"* This app gives no medical advice. Whoever installs it answers for the laws of their country.\n"
+"\n"
+"For developers\n"
+"==============\n"
+"\n"
+"Inherit the mixin, and point the two links to your own model::\n"
+"\n"
+"    class OmHealthEyeExam(models.Model):\n"
+"        _name = 'om.health.eye.exam'\n"
+"        _description = \"Eye Exam\"\n"
+"        _inherit = ['om.health.entry.mixin']\n"
+"\n"
+"        replaces_id = fields.Many2one('om.health.eye.exam')\n"
+"        replaced_by_id = fields.Many2one('om.health.eye.exam')\n"
+"\n"
+"        od_sphere = fields.Float(string=\"Sphere (Right)\")\n"
+"\n"
+"Give the access rows in ``security/ir.access.csv``: the care roles for the patients in their care,\n"
+"and the companies. The other roles get none::\n"
+"\n"
+"    id,name,model_id,group_id/id,operation,domain\n"
+"    eye_exam_care,Eye exam: in my care,om.health.eye.exam,om_health.group_health_clinical,crud,\"[('patient_id', 'any', [('in_my_care', '=', True)])]\"\n"
+"    eye_exam_company,Eye exam: companies,om.health.eye.exam,,crud,\"[('company_id', 'in', company_ids)]\"\n"
+"\n"
+"In the form, call ``action_sign`` and ``action_correct`` with two buttons, show the author, the\n"
+"date and who signed, and make the fields read only when ``state != 'draft'``. Show\n"
+"``correction_reason`` when ``replaces_id`` is set: it is needed to sign a correction.\n"
+"\n"
+"Lines, if you need them, inherit ``om.health.entry.line.mixin`` and have a required ``entry_id``.\n"
+"Set ``copy=True`` on the one2many of the entry, or a correction starts without its lines.\n"
+"\n"
+"``tests/common.py`` is a small, complete example.\n"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A correction stays in the file of the same patient."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_line_mixin.py:0
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A signed entry cannot be changed. Correct it instead."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "A signed entry cannot be deleted. Correct it instead."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "An entry is signed or corrected with its buttons only."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_entry_mixin
+msgid "Clinical Entry"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.module.module,summary:base.module_om_health_record
+msgid ""
+"Clinical entries that are signed, and corrected without losing the old "
+"version"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__company_id
+msgid "Company"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__replaces_id
+msgid "Correction Of"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_line_mixin__display_name
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "Give the reason for the correction before you sign."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.module.module,shortdesc:base.module_om_health_record
+msgid "Health Record"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_line_mixin__id
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model,name:om_health_record.model_om_health_entry_line_mixin
+msgid "Line of a Clinical Entry"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "Only a signed entry that was not replaced can be corrected."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__patient_id
+msgid "Patient"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__correction_reason
+msgid "Reason for the Correction"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__replaced
+msgid "Replaced"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__replaced_by_id
+msgid "Replaced By"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields.selection,name:om_health_record.selection__om_health_entry_mixin__state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__signed_by_id
+msgid "Signed By"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__date_signed
+msgid "Signed On"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__state
+msgid "Status"
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The entry you correct was replaced in the meantime."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The visit is the one of another company."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "The visit is the one of another patient."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.constraint,message:om_health_record.constraint_om_health_entry_mixin_replaces_unique
+msgid "This entry already has a correction."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "This entry is already signed. Please refresh the page."
+msgstr ""
+
+#. module: om_health_record
+#. odoo-python
+#: code:addons/om_health_record/models/om_health_entry_mixin.py:0
+msgid "This file was merged into another one. Use that one."
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__encounter_id
+msgid "Visit"
+msgstr ""
+
+#. module: om_health_record
+#: model:ir.model.fields,field_description:om_health_record.field_om_health_entry_mixin__author_id
+msgid "Written By"
+msgstr ""
