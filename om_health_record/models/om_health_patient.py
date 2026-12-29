@@ -12,6 +12,12 @@ class OmHealthPatient(models.Model):
     note_ids = fields.One2many(
         'om.health.note', 'patient_id', string="Clinical Notes", groups='om_health.group_health_clinical'
     )
+    condition_ids = fields.One2many(
+        'om.health.condition', 'patient_id', string="Conditions", groups='om_health.group_health_clinical'
+    )
+    vital_signs_ids = fields.One2many(
+        'om.health.vital.signs', 'patient_id', string="Vital Signs", groups='om_health.group_health_clinical'
+    )
     allergy_summary = fields.Text(
         string="Allergies in Short", compute='_compute_allergy_summary', groups='om_health.group_health_clinical'
     )
@@ -42,6 +48,10 @@ class OmHealthPatient(models.Model):
     def action_new_allergy(self):
         self.ensure_one()
         return self._get_new_entry_action('om.health.allergy')
+
+    def action_new_condition(self):
+        self.ensure_one()
+        return self._get_new_entry_action('om.health.condition')
 
     def _get_new_entry_action(self, model, encounter=None):
         """Open the form of a new entry about this patient, of ``encounter`` if there is one."""

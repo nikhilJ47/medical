@@ -6,7 +6,7 @@ The clinical entries of a visit. The heart of the suite for doctors and nurses, 
 |---|---|
 | Issue, and who builds it | [#11](https://github.com/odoomates/medical/issues/11) |
 | Depends on | `om_health`; `om_health_code` later, with the first model that needs a code |
-| Stage | alpha: notes and allergies are ready, conditions and measurements are planned |
+| Stage | alpha |
 
 This is a starting point, not a law. Change it in the issue, with the people who
 will use the app, before you write the code. Then keep this file up to date.
@@ -27,26 +27,28 @@ Ready:
 | `om.health.note` | entry of a visit: text, started from a template |
 | `om.health.note.template` | name, specialty, text, company |
 | `om.health.allergy` | entry of a patient: substance, reaction, severity, status (active, resolved) |
+| `om.health.condition` | entry of a patient: the condition as text, status (active, resolved), since, until, details |
+| `om.health.vital.signs` | entry of a visit, one line signed once: temperature, pulse, blood pressure, oxygen, weight, height, with the unit of each |
 
 Planned:
 
 | Model | Fields |
 |---|---|
-| `om.health.condition` | code or text, status (active, resolved), since, until |
-| `om.health.observation` | code, value (number, text or choice), unit, time, method. Used by vital signs and by the laboratory |
+| `om.health.condition` | a code, with `om_health_code` |
+| `om.health.observation` | code, value (number, text or choice), unit, time, method. For the laboratory and the measurements of a specialty. Not for vital signs: a nurse takes and signs them together |
 
 ## Screens
 
-- On the visit: the allergies at the top, *Write a Note*, *Add an Allergy*, the page Notes. Planned: Vital Signs, Diagnoses
-- On the patient: the allergies at the top, the pages Allergies and Notes. Planned: Conditions
+- On the visit: the allergies at the top, *Write a Note*, *Add an Allergy*, the pages Vital Signs, Notes and Conditions
+- On the patient: the allergies at the top, the pages Allergies, Conditions, Vital Signs and Notes
 - *Health > Notes*: the notes I still have to sign
 
 ## What each role sees
 
-- Practitioner: writes and signs notes and allergies, for the patients in their care
-- Nurse: writes and signs allergies, reads the notes, for the patients in their care
+- Practitioner: writes and signs all the entries, for the patients in their care
+- Nurse: writes and signs allergies and vital signs, reads notes and conditions, for the patients in their care
 - Health manager: the note templates, no clinical entry
-- A patient file shared by several companies shows the allergies written in all of them. A note stays in its company
+- A patient file shared by several companies shows the allergies and conditions written in all of them. Notes and vital signs stay in their company
 - Reception and billing: nothing
 
 ## In the first version
@@ -54,6 +56,7 @@ Planned:
 - A signed entry cannot be edited or deleted, also not by code that writes on it
 - *Correct* makes a new version, the old one stays readable
 - Vital signs in one line: temperature, pulse, blood pressure, oxygen, weight, height
+- The unit is kept with the value. Nothing is converted, and a new setting changes no old value
 
 ## Left out
 
