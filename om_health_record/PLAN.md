@@ -6,7 +6,7 @@ The clinical entries of a visit. The heart of the suite for doctors and nurses, 
 |---|---|
 | Issue, and who builds it | [#11](https://github.com/odoomates/medical/issues/11) |
 | Depends on | `om_health`; `om_health_code` later, with the first model that needs a code |
-| Stage | alpha: the two mixins are ready, the models are planned |
+| Stage | alpha: notes and allergies are ready, conditions and measurements are planned |
 
 This is a starting point, not a law. Change it in the issue, with the people who
 will use the app, before you write the code. Then keep this file up to date.
@@ -24,27 +24,30 @@ Ready:
 |---|---|
 | `om.health.entry.mixin` (abstract) | patient, visit (optional), company, author, state (draft, signed, replaced), signed on, signed by, replaces, replaced by, reason of the correction |
 | `om.health.entry.line.mixin` (abstract) | for the lines of an entry, as fixed as the entry |
+| `om.health.note` | entry of a visit: text, started from a template |
+| `om.health.note.template` | name, specialty, text, company |
+| `om.health.allergy` | entry of a patient: substance, reaction, severity, status (active, resolved) |
 
 Planned:
 
 | Model | Fields |
 |---|---|
 | `om.health.condition` | code or text, status (active, resolved), since, until |
-| `om.health.allergy` | substance, reaction, severity, status |
 | `om.health.observation` | code, value (number, text or choice), unit, time, method. Used by vital signs and by the laboratory |
-| `om.health.note` | template, body |
-| `om.health.note.template` | name, specialty, body |
 
 ## Screens
 
-- Pages on the visit: Vital Signs, Notes, Diagnoses
-- Pages on the patient: Conditions, Allergies, History
-- Allergies shown at the top of every visit
+- On the visit: the allergies at the top, *Write a Note*, *Add an Allergy*, the page Notes. Planned: Vital Signs, Diagnoses
+- On the patient: the allergies at the top, the pages Allergies and Notes. Planned: Conditions
+- *Health > Notes*: the notes I still have to sign
 
 ## What each role sees
 
-- Nurse and practitioner, for the patients in their care
-- Reception, billing and the health manager: nothing
+- Practitioner: writes and signs notes and allergies, for the patients in their care
+- Nurse: writes and signs allergies, reads the notes, for the patients in their care
+- Health manager: the note templates, no clinical entry
+- A patient file shared by several companies shows the allergies written in all of them. A note stays in its company
+- Reception and billing: nothing
 
 ## In the first version
 
@@ -73,4 +76,7 @@ Planned:
 
 ## Questions for health professionals
 
+- "No allergy recorded" does not tell whether somebody asked. Do you need to record "asked, none known"?
+- An allergy that nobody signed yet is shown at the top, marked *not signed*. Is that right for you?
+- Do nurses write notes of their own in your clinic?
 - Who may sign for whom (a resident, a student)? For now, whoever may write the entry may sign it, and the author stays visible

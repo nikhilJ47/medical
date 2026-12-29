@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import format_date
 
 
 class OmHealthEntryMixin(models.AbstractModel):
@@ -22,6 +23,13 @@ class OmHealthEntryMixin(models.AbstractModel):
     _inherit = ['om.health.audit.mixin']
     _order = 'create_date desc, id desc'
 
+    # a list of entries tells that they exist, not what is in them
+    _health_identity_fields = frozenset(
+        {
+            'id', 'display_name', 'create_date', 'write_date', 'patient_id', 'encounter_id', 'company_id', 'author_id',
+            'state', 'date_signed', 'signed_by_id', 'replaces_id', 'replaced_by_id',
+        }
+    )
     # set by the steps of the entry only, whoever asks and also as superuser
     _health_signature_fields = frozenset(
         {'state', 'author_id', 'date_signed', 'signed_by_id', 'replaces_id', 'replaced_by_id'}
@@ -59,6 +67,13 @@ class OmHealthEntryMixin(models.AbstractModel):
     correction_reason = fields.Text(string="Reason for the Correction", copy=False)
 
     _replaces_unique = models.Constraint('UNIQUE (replaces_id)', "This entry already has a correction.")
+
+    @api.depends_context('lang', 'tz')
+    def _compute_display_name(self):
+        # nothing clinical: the name shows up in links, titles and messages
+        label = self.env['ir.model']._get(self._name).name
+        for entry in self:
+            entry.display_name = f'{label}, {format_date(self.env, entry.create_date)}' if entry.create_date else label
 
     # ------------------------------------------------------------------
     # CRUD
@@ -117,6 +132,15 @@ class OmHealthEntryMixin(models.AbstractModel):
     # Steps of an entry
     # ------------------------------------------------------------------
 
+    def action_open(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': self._name,
+            'res_id': self.id,
+            'views': [(False, 'form')],
+        }
+
     def action_sign(self):
         if any(entry.state != 'draft' for entry in self):
             raise UserError(self.env._("This entry is already signed. Please refresh the page."))
@@ -143,12 +167,7 @@ class OmHealthEntryMixin(models.AbstractModel):
         if not correction:
             correction = self.copy()
             correction._write_signature({'replaces_id': self.id})
-        return {
-            'type': 'ir.actions.act_window',
-            'res_model': self._name,
-            'res_id': correction.id,
-            'views': [(False, 'form')],
-        }
+        return correction.action_open()
 
     def _write_signature(self, vals):
         """Private, so that nobody can call it from outside. It goes past the checks of ``write``."""
