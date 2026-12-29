@@ -1,2 +1,7 @@
 from . import om_health_entry_mixin
 from . import om_health_entry_line_mixin
+from . import om_health_note_template
+from . import om_health_note
+from . import om_health_allergy
+from . import om_health_patient
+from . import om_health_encounter

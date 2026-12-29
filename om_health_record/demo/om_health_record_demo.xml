@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="note_template_visit" model="om.health.note.template">
+        <field name="name">Consultation (demo)</field>
+        <field name="body" type="html"><h3>What the patient tells</h3><p><br/></p><h3>Examination</h3><p><br/></p><h3>Plan</h3><p><br/></p></field>
+    </record>
+
+    <record id="allergy_maria" model="om.health.allergy">
+        <field name="patient_id" ref="om_health.patient_maria"/>
+        <field name="substance">Latex</field>
+        <field name="reaction">Rash on the hands</field>
+        <field name="severity">moderate</field>
+    </record>
+    <function model="om.health.allergy" name="action_sign" eval="[ref('allergy_maria')]"/>
+
+    <record id="note_maria" model="om.health.note">
+        <field name="encounter_id" ref="om_health.encounter_maria"/>
+        <field name="body" type="html"><p>Cough for a week, no fever.</p></field>
+    </record>
+</odoo>
